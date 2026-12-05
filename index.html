@@ -108,6 +108,17 @@ header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdro
 .armacao{padding:0;overflow:hidden}
 .armacao .vitrine{height:170px;display:grid;place-items:center;background:linear-gradient(160deg,var(--creme),#f6e1d8)}
 .armacao .vitrine svg{width:72%;color:var(--primaria)}
+.armacao .vitrine.fotos{height:auto;aspect-ratio:4/3;display:block;position:relative;background:#fff;border-bottom:1px solid var(--borda)}
+.trilho{display:flex;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.trilho::-webkit-scrollbar{display:none}
+.trilho img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.pontos{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;gap:7px}
+.pontos button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#d6cfdb;cursor:pointer;transition:background .2s,width .2s}
+.pontos button.ativo{width:20px;border-radius:4px;background:var(--primaria)}
+.seta{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:var(--primaria);box-shadow:0 2px 8px rgba(0,0,0,.15);font-size:1.1rem;line-height:1;cursor:pointer;opacity:0;transition:opacity .2s}
+.seta.ant{left:8px}.seta.prox{right:8px}
+.armacao:hover .seta,.seta:focus-visible{opacity:1}
+@media (hover:none){.seta{display:none}}
 .armacao .info{padding:22px 24px 26px}
 .armacao a{display:inline-block;margin-top:12px;font-weight:700;color:var(--primaria);text-decoration:none}
 .armacao a:hover{color:var(--destaque)}
@@ -351,10 +362,10 @@ footer a:hover{color:#fff}
     <h2 class="titulo">Encontre o modelo com a sua cara</h2>
     <p class="sub">Novidades toda semana na loja. Peça fotos pelo WhatsApp e a gente te mostra os modelos que combinam com o seu rosto.</p>
     <div class="grade g4" style="text-align:left">
-      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><use href="#i-oculos"/></svg></div><div class="info"><h3>Masculinas</h3><p>Clássicas, metal ou acetato, para todos os estilos.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações masculinas.">Ver modelos →</a></div></div>
-      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14c0-4 3-6 8-6h28c6 0 8 3 7 9l-2 12c-1 7-6 11-13 11H20C11 40 6 33 6 24z"/><path d="M114 14c0-4-3-6-8-6H78c-6 0-8 3-7 9l2 12c1 7 6 11 13 11h14c9 0 14-7 14-16z"/><path d="M49 18c4-4 18-4 22 0"/></g></svg></div><div class="info"><h3>Femininas</h3><p>Gatinho, redondas, transparentes e as tendências da estação.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações femininas.">Ver modelos →</a></div></div>
-      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="30" cy="26" r="18"/><circle cx="90" cy="26" r="18"/><path d="M48 22c4-4 20-4 24 0"/></g></svg></div><div class="info"><h3>Infantis</h3><p>Leves, flexíveis e coloridas, do jeito que criança gosta.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações infantis.">Ver modelos →</a></div></div>
-      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h46l-3 18c-1 7-6 11-13 11H22C13 41 8 35 7 28z" fill="currentColor" fill-opacity=".85"/><path d="M114 12H68l3 18c1 7 6 11 13 11h14c9 0 14-6 15-13z" fill="currentColor" fill-opacity=".85"/><path d="M52 18c4-3 12-3 16 0" fill="none"/></g></svg></div><div class="info"><h3>Óculos de sol</h3><p>Proteção UV com estilo, com ou sem grau.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de óculos de sol.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine" data-fotos="masculino"><svg viewBox="0 0 120 50"><use href="#i-oculos"/></svg></div><div class="info"><h3>Masculinas</h3><p>Clássicas, metal ou acetato, para todos os estilos.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações masculinas.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine" data-fotos="feminino"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14c0-4 3-6 8-6h28c6 0 8 3 7 9l-2 12c-1 7-6 11-13 11H20C11 40 6 33 6 24z"/><path d="M114 14c0-4-3-6-8-6H78c-6 0-8 3-7 9l2 12c1 7 6 11 13 11h14c9 0 14-7 14-16z"/><path d="M49 18c4-4 18-4 22 0"/></g></svg></div><div class="info"><h3>Femininas</h3><p>Gatinho, redondas, transparentes e as tendências da estação.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações femininas.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine" data-fotos="infantil"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="30" cy="26" r="18"/><circle cx="90" cy="26" r="18"/><path d="M48 22c4-4 20-4 24 0"/></g></svg></div><div class="info"><h3>Infantis</h3><p>Leves, flexíveis e coloridas, do jeito que criança gosta.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações infantis.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine" data-fotos="sol"><svg viewBox="0 0 120 50"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h46l-3 18c-1 7-6 11-13 11H22C13 41 8 35 7 28z" fill="currentColor" fill-opacity=".85"/><path d="M114 12H68l3 18c1 7 6 11 13 11h14c9 0 14-6 15-13z" fill="currentColor" fill-opacity=".85"/><path d="M52 18c4-3 12-3 16 0" fill="none"/></g></svg></div><div class="info"><h3>Óculos de sol</h3><p>Proteção UV com estilo, com ou sem grau.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de óculos de sol.">Ver modelos →</a></div></div>
     </div>
   </div>
 </section>
@@ -576,6 +587,15 @@ const OTICA = {
   // Para trocar, coloque o caminho de outra imagem (PNG ou WEBP com fundo transparente), ex.: "imagens/foto.webp"
   fotoTopo: "imagens/mulher-topo.webp",
 
+  // Fotos das armações (seção Armações). Cada lista vira um carrossel no card da categoria.
+  // Use fotos com fundo branco, de preferência 4:3 (ex.: 640x480, WEBP). Lista vazia = mostra o ícone desenhado.
+  armacoes: {
+    masculino: ["imagens/armacoes/masculino-1.webp","imagens/armacoes/masculino-2.webp","imagens/armacoes/masculino-3.webp","imagens/armacoes/masculino-4.webp"],
+    feminino:  ["imagens/armacoes/feminino-1.webp","imagens/armacoes/feminino-2.webp","imagens/armacoes/feminino-3.webp","imagens/armacoes/feminino-4.webp"],
+    infantil:  ["imagens/armacoes/infantil-1.webp","imagens/armacoes/infantil-2.webp","imagens/armacoes/infantil-3.webp","imagens/armacoes/infantil-4.webp"],
+    sol:       ["imagens/armacoes/sol-1.webp","imagens/armacoes/sol-2.webp","imagens/armacoes/sol-3.webp","imagens/armacoes/sol-4.webp"]
+  },
+
   // ===== Formulário e planilha =====
   // Cole aqui a URL do App da Web do Google Apps Script (termina em /exec).
   // Vazio = o formulário só abre o WhatsApp, sem salvar na planilha.
@@ -654,6 +674,22 @@ const OTICA = {
   document.getElementById("lista-depoimentos").innerHTML = OTICA.depoimentos.map(d =>
     '<div class="card dep revela"><div class="estrelas">★★★★★</div><blockquote>“' + esc(d.texto) + '”</blockquote><div class="autor"><div class="avatar">' + esc(d.nome.charAt(0)) + '</div><div><b>' + esc(d.nome) + '</b><small>' + esc(d.info) + '</small></div></div></div>'
   ).join("");
+  /* ===== Fotos das armações: carrossel simples por categoria ===== */
+  $$(".vitrine[data-fotos]").forEach(v => {
+    const fotos = ((OTICA.armacoes || {})[v.dataset.fotos] || []).filter(Boolean);
+    if (!fotos.length) return;
+    const nomeCat = v.parentNode.querySelector("h3").textContent;
+    v.classList.add("fotos");
+    v.innerHTML = '<div class="trilho">' + fotos.map((f, i) => '<img src="' + esc(f) + '" alt="' + esc(nomeCat) + ', modelo ' + (i + 1) + '" loading="lazy" decoding="async" width="640" height="480">').join("") + '</div>' +
+      (fotos.length > 1 ? '<button class="seta ant" type="button" aria-label="Foto anterior">‹</button><button class="seta prox" type="button" aria-label="Próxima foto">›</button><div class="pontos">' + fotos.map((f, i) => '<button type="button" aria-label="Foto ' + (i + 1) + '"' + (i ? "" : ' class="ativo"') + '></button>').join("") + '</div>' : "");
+    const trilho = v.querySelector(".trilho"), pontos = v.querySelectorAll(".pontos button");
+    const atual = () => Math.round(trilho.scrollLeft / trilho.clientWidth);
+    const ir = i => trilho.scrollTo({ left: ((i + fotos.length) % fotos.length) * trilho.clientWidth, behavior: "smooth" });
+    pontos.forEach((b, i) => b.addEventListener("click", () => ir(i)));
+    const ant = v.querySelector(".ant"), prox = v.querySelector(".prox");
+    if (ant) { ant.addEventListener("click", () => ir(atual() - 1)); prox.addEventListener("click", () => ir(atual() + 1)); }
+    trilho.addEventListener("scroll", () => { const i = atual(); pontos.forEach((b, k) => b.classList.toggle("ativo", k === i)); }, { passive: true });
+  });
   document.getElementById("ano").textContent = new Date().getFullYear();
 
   const hamb = document.getElementById("hamb"), menu = document.getElementById("menu");
