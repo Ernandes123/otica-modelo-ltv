@@ -1,0 +1,711 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ótica Modelo LTV | Óculos de grau, sol e lentes de contato</title>
+<meta name="description" content="Óculos de grau, óculos de sol e lentes de contato com atendimento personalizado. Agende seu horário pelo WhatsApp.">
+<meta name="theme-color" content="#4a1068">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   IDENTIDADE DA ÓTICA: troque as cores aqui
+   ========================================================= */
+:root{
+  --primaria:#4a1068;      /* cor principal (fundo escuro, botões) */
+  --primaria-2:#7a2a7e;
+  --destaque:#f0622a;      /* cor de destaque (detalhes) */
+  --creme:#fbf3ee;         /* fundo claro das seções */
+  --texto:#24152e;
+  --texto-suave:#5e5266;
+  --branco:#ffffff;
+  --borda:#eddfe0;
+  --whats:#1fa855;
+  --raio:18px;
+  --sombra:0 10px 30px rgba(74,16,104,.12);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Manrope",system-ui,sans-serif;color:var(--texto);background:var(--branco);line-height:1.6;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.15;font-weight:600;letter-spacing:-.01em}
+.container{width:min(1140px,100% - 32px);margin-inline:auto}
+section{padding:88px 0}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--destaque);margin-bottom:12px}
+.titulo{font-size:clamp(1.8rem,3.6vw,2.6rem);margin-bottom:14px}
+.sub{color:var(--texto-suave);max-width:640px;font-size:1.05rem}
+.centro{text-align:center}.centro .sub{margin-inline:auto}
+
+/* Botões */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem;transition:transform .2s,box-shadow .2s,background .2s;border:2px solid transparent;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-whats{background:var(--whats);color:#fff;box-shadow:0 8px 22px rgba(31,168,85,.32)}
+.btn-whats:hover{box-shadow:0 12px 28px rgba(31,168,85,.42)}
+.btn-contorno{border-color:currentColor;color:inherit;background:transparent}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* Topo */
+.aviso{background:var(--destaque);color:var(--primaria);text-align:center;font-size:.88rem;font-weight:700;padding:8px 16px}
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--borda)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Fraunces",serif;font-weight:700;font-size:1.35rem;color:var(--primaria)}
+.logo svg{width:40px;height:22px;color:var(--destaque)}
+.menu{display:flex;gap:28px;list-style:none}
+.menu a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--texto-suave)}
+.menu a:hover{color:var(--primaria)}
+.nav .btn{padding:11px 20px;font-size:.92rem}
+.hamb{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--primaria)}
+.hamb svg{width:28px;height:28px}
+
+/* Hero */
+.hero{background:radial-gradient(900px 520px at 100% 0%,rgba(240,98,42,.55),transparent 62%),linear-gradient(135deg,var(--primaria) 0%,#64166f 55%,#9b3350 100%);color:#fff;padding:84px 0 96px;overflow:hidden;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+.hero h1 em{font-style:italic;color:#f7b13f}
+.hero p.lead{font-size:1.15rem;opacity:.88;max-width:540px;margin-bottom:30px}
+.hero .acoes{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:34px}
+.selos{display:flex;flex-wrap:wrap;gap:22px;font-size:.92rem;opacity:.9}
+.selos span{display:flex;align-items:center;gap:8px}
+.selos svg{width:18px;height:18px;color:var(--destaque)}
+.hero-visual{position:relative;aspect-ratio:1/1;max-width:460px;margin-left:auto;width:100%}
+.hero-visual .circulo{position:absolute;inset:0;border-radius:50%;background:linear-gradient(160deg,#f7b13f 0%,#f0622a 48%,#9b3350 100%);box-shadow:0 30px 60px rgba(30,0,40,.35)}
+.hero-visual .foto-wrap{position:absolute;left:0;right:0;bottom:0;top:-18%;overflow:hidden;border-radius:0 0 50% 50%/0 0 42.4% 42.4%;z-index:1}
+.hero-visual .foto{position:absolute;left:50%;bottom:0;height:100%;width:auto;max-width:none;transform:translateX(-50%);filter:drop-shadow(0 12px 24px rgba(30,0,40,.25))}
+.hero-visual .cartao{z-index:2}
+.hero-visual .oculos{position:absolute;inset:22% 8%;color:#fff;animation:flutua 6s ease-in-out infinite}
+.hero-visual .cartao{position:absolute;background:#fff;color:var(--texto);border-radius:14px;padding:12px 16px;box-shadow:0 14px 34px rgba(0,0,0,.25);font-size:.85rem;font-weight:600;display:flex;align-items:center;gap:10px}
+.hero-visual .cartao b{display:block;font-size:1.05rem;color:var(--primaria)}
+.hero-visual .c1{left:-4%;bottom:14%}
+.hero-visual .c2{right:-6%;top:34%}
+.cartao .ico{width:36px;height:36px;border-radius:10px;background:var(--creme);display:grid;place-items:center;color:var(--primaria)}
+.cartao .ico svg{width:20px;height:20px}
+@keyframes flutua{50%{transform:translateY(-12px) rotate(-2deg)}}
+
+/* Marcas */
+.marcas{padding:34px 0;border-bottom:1px solid var(--borda)}
+.marcas p{text-align:center;font-size:.85rem;color:var(--texto-suave);margin-bottom:16px;font-weight:600}
+.marcas ul{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 40px;list-style:none}
+.marcas li{font-family:"Fraunces",serif;font-size:1.3rem;font-weight:600;color:#8b938f;letter-spacing:.02em}
+
+/* Cards genéricos */
+.grade{display:grid;gap:22px;margin-top:44px}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}
+.card{background:#fff;border:1px solid var(--borda);border-radius:var(--raio);padding:28px;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--sombra)}
+.card .ico{width:52px;height:52px;border-radius:14px;background:var(--creme);color:var(--primaria);display:grid;place-items:center;margin-bottom:18px}
+.card .ico svg{width:26px;height:26px}
+.card h3{font-size:1.25rem;margin-bottom:8px}
+.card p{color:var(--texto-suave);font-size:.97rem}
+
+/* Serviços */
+.servicos{background:var(--creme)}
+
+/* Armações */
+.armacao{padding:0;overflow:hidden}
+.armacao .vitrine{height:170px;display:grid;place-items:center;background:linear-gradient(160deg,var(--creme),#f6e1d8)}
+.armacao .vitrine svg{width:72%;color:var(--primaria)}
+.armacao .info{padding:22px 24px 26px}
+.armacao a{display:inline-block;margin-top:12px;font-weight:700;color:var(--primaria);text-decoration:none}
+.armacao a:hover{color:var(--destaque)}
+
+/* Lentes */
+.lentes{background:var(--primaria);color:#fff}
+.lentes .sub{color:rgba(255,255,255,.78)}
+.lentes-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}
+.lista-lentes{display:grid;gap:14px}
+.lente{display:flex;gap:16px;padding:18px 20px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.lente .num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--destaque);color:var(--primaria);display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.lente h3{font-family:"Manrope",sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:2px}
+.lente p{font-size:.94rem;color:rgba(255,255,255,.75)}
+.lentes .nota{margin-top:26px;font-size:.88rem;color:rgba(255,255,255,.6)}
+
+/* Passos */
+.passos{counter-reset:p}
+.passo{position:relative;padding-top:58px}
+.passo::before{counter-increment:p;content:counter(p);position:absolute;top:0;left:28px;font-family:"Fraunces",serif;font-size:2.6rem;font-weight:700;color:var(--destaque);line-height:1}
+.passo{padding:62px 28px 28px}
+
+/* Diferenciais */
+.dif{background:var(--creme)}
+.dif-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.checks{list-style:none;display:grid;gap:16px;margin-top:26px}
+.checks li{display:flex;gap:14px;align-items:flex-start}
+.checks svg{flex:none;width:26px;height:26px;color:var(--whats);margin-top:2px}
+.checks b{display:block}
+.checks span{color:var(--texto-suave);font-size:.95rem}
+.numeros{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.numero{background:#fff;border-radius:var(--raio);padding:28px;border:1px solid var(--borda)}
+.numero b{display:block;font-family:"Fraunces",serif;font-size:2.4rem;color:var(--primaria);line-height:1.1}
+.numero span{color:var(--texto-suave);font-size:.93rem}
+
+/* Depoimentos */
+.dep .estrelas{color:var(--destaque);letter-spacing:2px;margin-bottom:12px;font-size:1.05rem}
+.dep blockquote{font-size:1rem;color:var(--texto);margin-bottom:18px}
+.dep .autor{display:flex;align-items:center;gap:12px}
+.dep .avatar{width:44px;height:44px;border-radius:50%;background:var(--primaria);color:#fff;display:grid;place-items:center;font-weight:700}
+.dep .autor small{display:block;color:var(--texto-suave)}
+
+/* Pagamento */
+.faixa{background:linear-gradient(120deg,var(--destaque),#f2af3d);color:var(--primaria);padding:56px 0}
+.faixa .container{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+.faixa h2{font-size:clamp(1.5rem,3vw,2.1rem);max-width:640px}
+.faixa p{font-weight:600;opacity:.85;margin-top:6px}
+.faixa .btn-whats{box-shadow:none}
+
+/* Local */
+.local-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:44px;align-items:stretch}
+.info-local{display:grid;gap:18px;align-content:start}
+.info-local .item{display:flex;gap:14px}
+.info-local .ico{flex:none;width:44px;height:44px;border-radius:12px;background:var(--creme);color:var(--primaria);display:grid;place-items:center}
+.info-local .ico svg{width:22px;height:22px}
+.info-local b{display:block;margin-bottom:2px}
+.info-local span,.info-local li{color:var(--texto-suave);font-size:.96rem}
+.horarios{list-style:none}
+.horarios li{display:flex;justify-content:space-between;gap:18px;max-width:300px}
+.mapa{border-radius:var(--raio);overflow:hidden;border:1px solid var(--borda);min-height:340px;background:var(--creme)}
+.mapa iframe{width:100%;height:100%;min-height:340px;border:0;display:block}
+
+/* FAQ */
+.faq{background:var(--creme)}
+.perguntas{max-width:820px;margin:40px auto 0;display:grid;gap:12px}
+details{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:0 22px}
+summary{list-style:none;cursor:pointer;padding:20px 0;font-weight:700;display:flex;justify-content:space-between;gap:16px;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--destaque);font-weight:500;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding-bottom:20px;color:var(--texto-suave)}
+
+/* CTA final */
+.cta-final{background:var(--primaria);color:#fff;text-align:center}
+.cta-final .sub{color:rgba(255,255,255,.8);margin:0 auto 30px}
+
+/* Formulário de agendamento */
+.cta-final{text-align:left;scroll-margin-top:72px}
+.form-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.form-grid .sub{margin:0 0 22px}
+.form-grid .direto{color:rgba(255,255,255,.75);font-size:.92rem}
+.form-grid .direto a{color:#fff;font-weight:700}
+.form-card{background:#fff;color:var(--texto);border-radius:var(--raio);padding:30px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.form-card h3{font-family:"Fraunces",serif;color:var(--primaria);font-size:1.35rem;margin-bottom:4px}
+.form-card .peq{color:var(--texto-suave);font-size:.9rem;margin-bottom:18px}
+.campo{display:grid;gap:6px;margin-bottom:14px}
+.campo label{font-weight:700;font-size:.9rem;color:var(--primaria)}
+.campo input,.campo select{font:inherit;font-size:1rem;padding:13px 14px;border:1px solid var(--borda);border-radius:12px;background:#fff;color:var(--texto);width:100%}
+.campo input:focus,.campo select:focus{outline:2px solid var(--destaque);border-color:transparent}
+.aceite{display:flex;gap:10px;align-items:flex-start;font-size:.85rem;color:var(--texto-suave);margin:4px 0 18px}
+.aceite input{margin-top:4px;width:18px;height:18px;flex:none;accent-color:var(--primaria)}
+.form-card .btn{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700}
+.form-erro{color:#b3261e;font-size:.88rem;margin-top:10px;min-height:1em}
+.form-ok{text-align:center;padding:12px 0}
+.form-ok b{display:block;font-family:"Fraunces",serif;font-size:1.3rem;color:var(--primaria);margin-bottom:6px}
+.form-ok p{color:var(--texto-suave);margin-bottom:16px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+/* Rodapé */
+footer{background:#2c0a40;color:rgba(255,255,255,.7);padding:48px 0 28px;font-size:.92rem}
+.rod-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:32px}
+footer .logo{color:#fff;margin-bottom:12px}
+footer h4{color:#fff;font-size:.95rem;margin-bottom:12px}
+footer ul{list-style:none;display:grid;gap:8px}
+footer a{text-decoration:none}
+footer a:hover{color:#fff}
+.rod-base{border-top:1px solid rgba(255,255,255,.1);padding-top:22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:.82rem}
+.rod-base .ltv{opacity:.6}
+.rod-base .ltv a{font-weight:700}
+
+/* WhatsApp flutuante */
+.flutuante{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--whats);color:#fff;display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.25);animation:pulso 2.4s infinite}
+.flutuante svg{width:32px;height:32px}
+@keyframes pulso{0%{box-shadow:0 0 0 0 rgba(31,168,85,.5)}70%{box-shadow:0 0 0 16px rgba(31,168,85,0)}100%{box-shadow:0 0 0 0 rgba(31,168,85,0)}}
+
+/* Revelação na rolagem */
+.revela{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.revela.on{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.revela{opacity:1;transform:none}}
+
+/* Responsivo */
+@media (max-width:980px){
+  .g4{grid-template-columns:repeat(2,1fr)}
+  .g3{grid-template-columns:1fr 1fr}
+  .hero-grid,.lentes-grid,.dif-grid,.local-grid{grid-template-columns:1fr}
+  .hero-visual{margin:70px auto 0;max-width:360px}
+  .rod-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  section{padding:64px 0}
+  .menu{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;gap:0;border-bottom:1px solid var(--borda);padding:8px 16px 16px}
+  .menu.aberto{display:flex}
+  .menu a{display:block;padding:12px 0}
+  .hamb{display:block}
+  .nav .btn{display:none}
+  .g3,.g4,.rod-grid{grid-template-columns:1fr}
+  .hero{padding:56px 0 72px}
+  .hero .acoes .btn{width:100%;justify-content:center}
+  .hero-visual .c1{left:0}.hero-visual .c2{right:0}
+  .faixa .container{flex-direction:column;align-items:flex-start}
+  .form-card{padding:22px}
+}
+@media (max-width:980px){.form-grid{grid-template-columns:1fr;gap:28px}}
+</style>
+</head>
+<body>
+
+<!-- SVGs reutilizáveis -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.8 14.02c-.24.69-1.42 1.32-1.96 1.37-.5.05-1.13.07-1.83-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.17-4.94-4.36-.14-.19-1.18-1.57-1.18-3s.75-2.13 1.02-2.42c.27-.29.58-.36.78-.36h.56c.18 0 .42-.07.66.5.24.58.82 2.01.89 2.16.07.14.12.31.02.5-.1.19-.14.31-.29.48-.14.17-.3.37-.43.5-.14.14-.29.3-.13.59.17.29.74 1.22 1.59 1.98 1.09.97 2.01 1.27 2.3 1.42.29.14.46.12.63-.07.17-.19.72-.84.92-1.13.19-.29.38-.24.65-.14.27.1 1.69.8 1.98.94.29.14.48.22.55.34.07.12.07.69-.17 1.38z"/></symbol>
+    <symbol id="i-oculos" viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="10" width="44" height="32" rx="14"/><rect x="70" y="10" width="44" height="32" rx="14"/><path d="M50 22c3-4 17-4 20 0"/><path d="M6 18 1 12M114 18l5-6"/></g></symbol>
+    <symbol id="i-olho" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" fill="currentColor" stroke="none" opacity=".14"/><path d="m7.5 12.5 3 3 6-6.5"/></g></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></g></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></g></symbol>
+    <symbol id="i-lente" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M8 9a5 5 0 0 1 4-2" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-chave" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-8.9 8.9a2 2 0 0 1-2.8-2.8z"/></g></symbol>
+    <symbol id="i-crianca" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="7" r="3.5"/><path d="M5 21c0-4 3-7 7-7s7 3 7 7"/></g></symbol>
+    <symbol id="i-cartao" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M2.5 10h19"/></g></symbol>
+    <symbol id="i-escudo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5" stroke-linecap="round"/></g></symbol>
+    <symbol id="i-sol" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+  </defs>
+</svg>
+
+<div class="aviso" data-cfg="aviso">Parcele seus óculos em até 10x sem juros</div>
+
+<header>
+  <div class="container nav">
+    <a href="#inicio" class="logo" aria-label="Início"><svg><use href="#i-oculos"/></svg><span data-cfg="nome">Ótica Modelo LTV</span></a>
+    <ul class="menu" id="menu">
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#armacoes">Armações</a></li>
+      <li><a href="#lentes">Lentes</a></li>
+      <li><a href="#depoimentos">Depoimentos</a></li>
+      <li><a href="#localizacao">Onde estamos</a></li>
+    </ul>
+    <a class="btn btn-whats" href="#agendar"><svg><use href="#i-whats"/></svg>Agendar horário</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <span class="eyebrow" data-cfg="cidadeTag">Sua ótica em Sua Cidade</span>
+      <h1>Enxergue bem e <em>goste</em> do que vê no espelho.</h1>
+      <p class="lead">Óculos de grau, óculos de sol e lentes de contato com atendimento de quem entende. A gente te ajuda a escolher a armação certa para o seu rosto e a lente certa para a sua receita.</p>
+      <div class="acoes">
+        <a class="btn btn-whats" href="#agendar"><svg><use href="#i-whats"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn btn-contorno" href="#armacoes">Ver armações</a>
+      </div>
+      <div class="selos">
+        <span><svg><use href="#i-check"/></svg>Atendimento personalizado</span>
+        <span><svg><use href="#i-check"/></svg>Lentes das melhores marcas</span>
+        <span><svg><use href="#i-check"/></svg>Ajustes sem custo</span>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="circulo"></div>
+      <div class="foto-wrap"><img class="foto" id="foto-topo" src="imagens/mulher-topo.webp" alt="" width="600" height="679" fetchpriority="high"></div>
+      <div class="cartao c1"><div class="ico"><svg><use href="#i-estrela"/></svg></div><div><b data-cfg="nota">4,9 no Google</b>avaliação dos clientes</div></div>
+      <div class="cartao c2"><div class="ico"><svg><use href="#i-relogio"/></svg></div><div><b data-cfg="prazo">Entrega rápida</b>dos seus óculos</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MARCAS -->
+<div class="marcas">
+  <div class="container">
+    <p>Trabalhamos com marcas como</p>
+    <ul id="lista-marcas"></ul>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section class="servicos" id="servicos">
+  <div class="container centro">
+    <span class="eyebrow">O que fazemos</span>
+    <h2 class="titulo">Tudo para a sua visão em um só lugar</h2>
+    <p class="sub">Do primeiro óculos ao ajuste daquela armação antiga que você adora.</p>
+    <div class="grade g3" style="text-align:left">
+      <div class="card revela"><div class="ico"><svg><use href="#i-olho"/></svg></div><h3>Exame de vista</h3><p data-cfg="textoExame">Agende sua consulta com profissional habilitado e saia com a receita atualizada.</p></div>
+      <div class="card revela"><div class="ico"><svg><use href="#i-oculos"/></svg></div><h3>Óculos de grau</h3><p>Armações modernas e lentes feitas para a sua receita, com acabamento de qualidade.</p></div>
+      <div class="card revela"><div class="ico"><svg><use href="#i-sol"/></svg></div><h3>Óculos de sol</h3><p>Modelos para o dia a dia, praia e esporte, com proteção UV. Também fazemos solar com grau.</p></div>
+      <div class="card revela"><div class="ico"><svg><use href="#i-lente"/></svg></div><h3>Lentes de contato</h3><p>Opções diárias, mensais e coloridas, com orientação de uso e cuidados.</p></div>
+      <div class="card revela"><div class="ico"><svg><use href="#i-crianca"/></svg></div><h3>Óculos infantil</h3><p>Armações resistentes e flexíveis, que aguentam a rotina das crianças.</p></div>
+      <div class="card revela"><div class="ico"><svg><use href="#i-chave"/></svg></div><h3>Ajustes e consertos</h3><p>Troca de plaquetas, parafusos, alinhamento e limpeza. Passe aqui sem compromisso.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ARMAÇÕES -->
+<section id="armacoes">
+  <div class="container centro">
+    <span class="eyebrow">Armações</span>
+    <h2 class="titulo">Encontre o modelo com a sua cara</h2>
+    <p class="sub">Novidades toda semana na loja. Peça fotos pelo WhatsApp e a gente te mostra os modelos que combinam com o seu rosto.</p>
+    <div class="grade g4" style="text-align:left">
+      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><use href="#i-oculos"/></svg></div><div class="info"><h3>Masculinas</h3><p>Clássicas, metal ou acetato, para todos os estilos.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações masculinas.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14c0-4 3-6 8-6h28c6 0 8 3 7 9l-2 12c-1 7-6 11-13 11H20C11 40 6 33 6 24z"/><path d="M114 14c0-4-3-6-8-6H78c-6 0-8 3-7 9l2 12c1 7 6 11 13 11h14c9 0 14-7 14-16z"/><path d="M49 18c4-4 18-4 22 0"/></g></svg></div><div class="info"><h3>Femininas</h3><p>Gatinho, redondas, transparentes e as tendências da estação.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações femininas.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><circle cx="30" cy="26" r="18"/><circle cx="90" cy="26" r="18"/><path d="M48 22c4-4 20-4 24 0"/></g></svg></div><div class="info"><h3>Infantis</h3><p>Leves, flexíveis e coloridas, do jeito que criança gosta.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de armações infantis.">Ver modelos →</a></div></div>
+      <div class="card armacao revela"><div class="vitrine"><svg viewBox="0 0 120 50"><g stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 12h46l-3 18c-1 7-6 11-13 11H22C13 41 8 35 7 28z" fill="currentColor" fill-opacity=".85"/><path d="M114 12H68l3 18c1 7 6 11 13 11h14c9 0 14-6 15-13z" fill="currentColor" fill-opacity=".85"/><path d="M52 18c4-3 12-3 16 0" fill="none"/></g></svg></div><div class="info"><h3>Óculos de sol</h3><p>Proteção UV com estilo, com ou sem grau.</p><a href="#" class="js-whats" data-msg="Olá! Quero ver modelos de óculos de sol.">Ver modelos →</a></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- LENTES -->
+<section class="lentes" id="lentes">
+  <div class="container lentes-grid">
+    <div>
+      <span class="eyebrow">Lentes</span>
+      <h2 class="titulo">A lente certa faz toda a diferença</h2>
+      <p class="sub">É a lente que define como você enxerga com o seu óculos. Por isso a gente explica cada opção com calma e indica a que faz sentido para a sua receita e para a sua rotina.</p>
+      <a class="btn btn-whats js-whats" data-msg="Olá! Tenho minha receita e quero um orçamento de lentes." href="#" style="margin-top:28px"><svg><use href="#i-whats"/></svg>Enviar minha receita</a>
+    </div>
+    <div>
+      <div class="lista-lentes">
+        <div class="lente revela"><div class="num">1</div><div><h3>Visão simples</h3><p>Para longe ou para perto. A escolha mais comum para quem está começando.</p></div></div>
+        <div class="lente revela"><div class="num">2</div><div><h3>Multifocais</h3><p>Longe, intermediário e perto na mesma lente, sem precisar trocar de óculos.</p></div></div>
+        <div class="lente revela"><div class="num">3</div><div><h3>Antirreflexo</h3><p>Menos reflexos na lente, mais nitidez e um visual mais limpo nas fotos.</p></div></div>
+        <div class="lente revela"><div class="num">4</div><div><h3>Filtro de luz azul</h3><p>Tratamento que reduz parte da luz azul-violeta das telas. Bom para quem passa o dia no computador e no celular.</p></div></div>
+        <div class="lente revela"><div class="num">5</div><div><h3>Fotossensíveis</h3><p>Escurecem no sol e clareiam em ambientes internos. Um óculos que vira solar.</p></div></div>
+      </div>
+      <p class="nota">As lentes são feitas conforme a receita do seu profissional de saúde visual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section id="como-funciona">
+  <div class="container centro">
+    <span class="eyebrow">Como funciona</span>
+    <h2 class="titulo">Seu óculos novo em 3 passos</h2>
+    <div class="grade g3 passos" style="text-align:left">
+      <div class="card passo revela"><h3>Chame no WhatsApp</h3><p>Mande uma mensagem, envie sua receita ou agende seu exame. Respondemos rapidinho.</p></div>
+      <div class="card passo revela"><h3>Escolha com a gente</h3><p>Na loja você experimenta as armações e entende cada opção de lente, sem pressa.</p></div>
+      <div class="card passo revela"><h3>Retire e aproveite</h3><p>Seus óculos ficam prontos no prazo combinado, ajustados no seu rosto.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="dif">
+  <div class="container dif-grid">
+    <div>
+      <span class="eyebrow">Por que nos escolher</span>
+      <h2 class="titulo">Atendimento de verdade, do começo ao fim</h2>
+      <p class="sub">Aqui você não é só mais uma venda. A gente acompanha o seu óculos depois da compra também.</p>
+      <ul class="checks">
+        <li><svg><use href="#i-check"/></svg><div><b>Consultoria de estilo</b><span>Ajudamos a escolher a armação que valoriza o formato do seu rosto.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b>Garantia</b><span data-cfg="textoGarantia">Seus óculos com garantia contra defeitos de fabricação.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b>Ajustes e limpeza sem custo</b><span>Passe na loja sempre que precisar ajustar ou limpar seu óculos.</span></div></li>
+        <li><svg><use href="#i-check"/></svg><div><b>Facilidade no pagamento</b><span data-cfg="textoPagamento">Parcelamento no cartão, Pix e outras formas de pagamento.</span></div></li>
+      </ul>
+    </div>
+    <div class="numeros">
+      <div class="numero revela"><b data-cfg="anos">+10</b><span>anos cuidando da visão da cidade</span></div>
+      <div class="numero revela"><b data-cfg="clientes">+5 mil</b><span>clientes atendidos</span></div>
+      <div class="numero revela"><b data-cfg="modelos">+500</b><span>modelos de armação na loja</span></div>
+      <div class="numero revela"><b data-cfg="nota2">4,9★</b><span>de avaliação no Google</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS: trocar pelos depoimentos reais (com autorização do cliente) -->
+<section id="depoimentos">
+  <div class="container centro">
+    <span class="eyebrow">Depoimentos</span>
+    <h2 class="titulo">Quem compra, volta e indica</h2>
+    <div class="grade g3" id="lista-depoimentos" style="text-align:left"></div>
+  </div>
+</section>
+
+<!-- FAIXA PAGAMENTO -->
+<div class="faixa">
+  <div class="container">
+    <div>
+      <h2 data-cfg="faixaTitulo">Óculos completo em até 10x sem juros no cartão</h2>
+      <p data-cfg="faixaTexto">Armação + lentes. Consulte as condições pelo WhatsApp.</p>
+    </div>
+    <a class="btn btn-whats js-whats" data-msg="Olá! Quero saber as condições de pagamento." href="#"><svg><use href="#i-whats"/></svg>Consultar condições</a>
+  </div>
+</div>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="centro">
+      <span class="eyebrow">Onde estamos</span>
+      <h2 class="titulo">Venha nos visitar</h2>
+      <p class="sub">Fácil de chegar e com atendimento sem fila quando você agenda pelo WhatsApp.</p>
+    </div>
+    <div class="local-grid">
+      <div class="info-local">
+        <div class="item"><div class="ico"><svg><use href="#i-pin"/></svg></div><div><b>Endereço</b><span data-cfg="endereco">Rua Exemplo, 123, Centro, Sua Cidade - UF</span></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-relogio"/></svg></div><div><b>Horário de funcionamento</b><ul class="horarios" id="lista-horarios"></ul></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-whats"/></svg></div><div><b>WhatsApp</b><a href="#" class="js-whats" data-msg="agendar"><span data-cfg="whatsTexto">(81) 99612-6765</span></a></div></div>
+        <div class="item"><div class="ico"><svg><use href="#i-insta"/></svg></div><div><b>Instagram</b><a href="#" class="js-insta" target="_blank" rel="noopener"><span data-cfg="instagram">@oticamodelo</span></a></div></div>
+        <a class="btn btn-contorno js-rota" href="#" target="_blank" rel="noopener" style="color:var(--primaria);justify-self:start;margin-top:6px"><svg><use href="#i-pin"/></svg>Como chegar</a>
+      </div>
+      <div class="mapa"><iframe id="mapa" title="Mapa da ótica" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container centro">
+    <span class="eyebrow">Dúvidas frequentes</span>
+    <h2 class="titulo">Perguntas que sempre recebemos</h2>
+  </div>
+  <div class="container">
+    <div class="perguntas">
+      <details><summary>Vocês fazem exame de vista?</summary><p data-cfg="faqExame">Sim. Você agenda pelo WhatsApp e é atendido por profissional habilitado. Se já tiver receita, é só trazer ou enviar uma foto.</p></details>
+      <details><summary>Posso fazer os óculos com uma receita de outro lugar?</summary><p>Pode sim. Trabalhamos com receitas de qualquer profissional habilitado. Mande uma foto da receita pelo WhatsApp para receber um orçamento.</p></details>
+      <details><summary>Quanto custa um óculos de grau?</summary><p>O valor depende principalmente do tipo de lente da sua receita e da armação escolhida. Mande sua receita pelo WhatsApp que a gente te passa as opções com os valores.</p></details>
+      <details><summary>Em quanto tempo meus óculos ficam prontos?</summary><p data-cfg="faqPrazo">Depende do tipo de lente. Lentes simples costumam ficar prontas em poucos dias; lentes multifocais e especiais podem levar um pouco mais. Informamos o prazo exato no orçamento.</p></details>
+      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p data-cfg="faqPagamento">Cartão de crédito com parcelamento, cartão de débito, Pix e dinheiro.</p></details>
+      <details><summary>Posso usar minha armação antiga com lentes novas?</summary><p>Na maioria dos casos, sim. Traga a armação para avaliarmos se ela está em boas condições para receber as novas lentes.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL COM FORMULÁRIO (os dados vão para a planilha e a conversa abre no WhatsApp) -->
+<section class="cta-final" id="agendar">
+  <div class="container form-grid">
+    <div>
+      <span class="eyebrow">Agende agora</span>
+      <h2 class="titulo">Pronto para o seu óculos novo?</h2>
+      <p class="sub">Deixe seu nome e WhatsApp. A conversa abre na hora e a nossa equipe já sabe o que você procura.</p>
+      <p class="direto">Prefere chamar direto? <a href="#" class="js-whats" data-msg="agendar">Falar no WhatsApp sem preencher</a></p>
+    </div>
+    <div class="form-card">
+      <form id="form-lead" novalidate>
+        <h3>Agende seu atendimento</h3>
+        <p class="peq">Leva menos de 1 minuto.</p>
+        <div class="campo"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" autocomplete="name" required maxlength="80" placeholder="Como podemos te chamar?"></div>
+        <div class="campo"><label for="f-whats">Seu WhatsApp</label><input id="f-whats" name="whatsapp" type="tel" inputmode="numeric" autocomplete="tel" required placeholder="(00) 00000-0000"></div>
+        <div class="campo"><label for="f-interesse">O que você procura?</label><select id="f-interesse" name="interesse" required></select></div>
+        <div class="campo" id="campo-loja"><label for="f-loja">Qual loja?</label><select id="f-loja" name="loja"></select></div>
+        <div class="hp" aria-hidden="true"><label>Não preencha<input name="site" tabindex="-1" autocomplete="off"></label></div>
+        <label class="aceite"><input type="checkbox" id="f-lgpd" required><span>Concordo em ser contatado(a) pelo WhatsApp e com o uso dos meus dados para este atendimento, conforme a LGPD.</span></label>
+        <button class="btn btn-whats" type="submit"><svg><use href="#i-whats"/></svg>Continuar no WhatsApp</button>
+        <p class="form-erro" id="form-erro" role="alert"></p>
+      </form>
+      <div class="form-ok" id="form-ok" hidden>
+        <b>Cadastro enviado!</b>
+        <p>Se o WhatsApp não abriu sozinho, toque no botão abaixo.</p>
+        <a class="btn btn-whats" id="form-ok-link" href="#" target="_blank" rel="noopener"><svg><use href="#i-whats"/></svg>Abrir o WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <div class="rod-grid">
+      <div>
+        <a href="#inicio" class="logo"><svg><use href="#i-oculos"/></svg><span data-cfg="nome">Ótica Modelo LTV</span></a>
+        <p>Óculos de grau, óculos de sol e lentes de contato com atendimento personalizado.</p>
+      </div>
+      <div>
+        <h4>Navegação</h4>
+        <ul><li><a href="#servicos">Serviços</a></li><li><a href="#armacoes">Armações</a></li><li><a href="#lentes">Lentes</a></li><li><a href="#faq">Dúvidas</a></li></ul>
+      </div>
+      <div>
+        <h4>Contato</h4>
+        <ul><li><a href="#" class="js-whats" data-msg="agendar"><span data-cfg="whatsTexto">(81) 99612-6765</span></a></li><li><a href="#" class="js-insta" target="_blank" rel="noopener"><span data-cfg="instagram">@oticamodelo</span></a></li><li><span data-cfg="endereco">Rua Exemplo, 123, Centro, Sua Cidade - UF</span></li></ul>
+      </div>
+    </div>
+    <div class="rod-base">
+      <span>© <span id="ano"></span> <span data-cfg="razao">Ótica Modelo LTV</span>. Todos os direitos reservados.</span>
+      <span class="ltv">Desenvolvido por <a href="#" class="js-ltv" target="_blank" rel="noopener">LTV Company</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="flutuante js-whats" data-msg="agendar" href="#" aria-label="Falar no WhatsApp"><svg><use href="#i-whats"/></svg></a>
+
+<script>
+/* =========================================================
+   DADOS DA ÓTICA: personalize só este bloco
+   ========================================================= */
+const OTICA = {
+  nome: "Ótica Modelo LTV",
+  razao: "Ótica Modelo LTV",
+  cidadeTag: "Sua ótica em Sua Cidade",
+  whatsapp: "5581996126765",            // DDI + DDD + número, só dígitos
+  whatsTexto: "(81) 99612-6765",
+  instagram: "@oticamodelo",
+  endereco: "Rua Exemplo, 123, Centro, Sua Cidade - UF",
+  mapaBusca: "",                         // vazio = usa o endereço acima
+  aviso: "Parcele seus óculos em até 10x sem juros",
+  nota: "4,9 no Google", nota2: "4,9★",
+  prazo: "Entrega rápida",
+  anos: "+10", clientes: "+5 mil", modelos: "+500",
+  textoExame: "Agende sua consulta com profissional habilitado e saia com a receita atualizada.",
+  faqExame: "Sim. Você agenda pelo WhatsApp e é atendido por profissional habilitado. Se já tiver receita, é só trazer ou enviar uma foto.",
+  textoGarantia: "Seus óculos com garantia contra defeitos de fabricação.",
+  textoPagamento: "Parcelamento no cartão, Pix e outras formas de pagamento.",
+  faixaTitulo: "Óculos completo em até 10x sem juros no cartão",
+  faixaTexto: "Armação + lentes. Consulte as condições pelo WhatsApp.",
+  faqPagamento: "Cartão de crédito com parcelamento, cartão de débito, Pix e dinheiro.",
+  mensagemAgendar: "Olá! Vim pelo site e quero agendar um horário.",
+  marcas: ["Ray-Ban","Oakley","Vogue","Zeiss","Varilux","Transitions"],
+  horarios: [["Seg a Sex","9h às 18h"],["Sábado","9h às 13h"],["Domingo","Fechado"]],
+  // EXEMPLOS: substituir por depoimentos reais, com autorização do cliente
+  depoimentos: [
+    {nome:"Cliente 1", info:"Óculos de grau", texto:"Atendimento atencioso, me ajudaram a escolher a armação e explicaram cada lente. Fiquei muito satisfeita."},
+    {nome:"Cliente 2", info:"Lentes multifocais", texto:"Tive dificuldade com multifocal em outro lugar. Aqui explicaram com calma e acertaram de primeira."},
+    {nome:"Cliente 3", info:"Óculos infantil", texto:"Fizemos o primeiro óculos do meu filho. Paciência total com ele e a armação é super resistente."}
+  ],
+  linkLTV: "https://www.instagram.com/",
+  // ===== Rastreamento (deixe vazio o que não usar) =====
+  pixelId: "1598617148698198",   // ID do pixel da Meta, só números. Ex.: "123456789012345"
+  gtmId: "",     // Google Tag Manager, só se o cliente anunciar no Google. Ex.: "GTM-ABC1234"
+
+  // Foto da abertura: vazio = usa a foto que já vem dentro do arquivo.
+  // Para trocar, coloque o caminho de outra imagem (PNG ou WEBP com fundo transparente), ex.: "imagens/foto.webp"
+  fotoTopo: "imagens/mulher-topo.webp",
+
+  // ===== Formulário e planilha =====
+  // Cole aqui a URL do App da Web do Google Apps Script (termina em /exec).
+  // Vazio = o formulário só abre o WhatsApp, sem salvar na planilha.
+  planilhaUrl: "https://script.google.com/macros/s/AKfycbyqgAP3SEJIKD2fF1heWMMLk16zWzI3orzqgbSheUl2qQi4Cb7vx1dgxC6tUQoYDu9M/exec",
+  // Opções do campo "O que você procura?" (iguais às da aba Configuração da planilha)
+  interesses: ["Exame de vista","Óculos de grau","Óculos de sol","Lentes de contato","Outro"],
+  // Lojas. Com uma loja só (ou nenhuma), o campo "Qual loja?" some.
+  lojas: ["Loja Centro","Loja Shopping"],
+  // Mensagem que o cliente manda no WhatsApp depois do formulário
+  mensagemFormulario: "Olá! Sou {nome}. Vim pelo site e tenho interesse em {interesse}{loja}."
+};
+
+/* ===== Daqui para baixo não precisa mexer ===== */
+(function(){
+  /* ===== Pixel da Meta e Google Tag Manager ===== */
+  if (/^\d{6,20}$/.test(OTICA.pixelId || "")) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", OTICA.pixelId); fbq("track", "PageView");
+  }
+  if (/^GTM-[A-Z0-9]+$/i.test(OTICA.gtmId || "")) {
+    window.dataLayer = window.dataLayer || []; window.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const g = document.createElement("script"); g.async = true; g.src = "https://www.googletagmanager.com/gtm.js?id=" + OTICA.gtmId.toUpperCase(); document.head.appendChild(g);
+  }
+
+  const $$ = s => document.querySelectorAll(s);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  $$("[data-cfg]").forEach(el => { const v = OTICA[el.dataset.cfg]; if (v != null) el.textContent = v; });
+  if (OTICA.fotoTopo) document.getElementById("foto-topo").src = OTICA.fotoTopo;
+  document.title = OTICA.nome + " | Óculos de grau, sol e lentes de contato";
+
+  /* ===== Origem da visita (anúncio, rede social ou direto) ===== */
+  const qs = new URLSearchParams(location.search);
+  const p = k => (qs.get(k) || "").trim();
+  const ref = (document.referrer || "").toLowerCase();
+  const src = p("utm_source").toLowerCase(), med = p("utm_medium").toLowerCase();
+  const pago = /cpc|ppc|paid|pago|ads|anuncio|cpm/.test(med);
+  let origem = "Direto";
+  if (p("gclid") || p("gbraid") || p("wbraid") || (/google/.test(src) && pago)) origem = "Google Ads";
+  else if (/^(meta|meta_ads|metaads|fb_ads|facebook_ads)$/.test(src) || (/facebook|instagram|^fb$|^ig$/.test(src) && pago)) origem = "Meta Ads";
+  else if (/instagram|^ig$/.test(src) || /instagram/.test(ref)) origem = "Instagram";
+  else if (/facebook|^fb$/.test(src) || /facebook/.test(ref)) origem = "Facebook";
+  else if (/google/.test(src) || /google\./.test(ref)) origem = "Google";
+  const campanha = [p("utm_campaign"), p("utm_content")].filter(Boolean).join(" - ");
+
+  const enviarPlanilha = dados => {
+    if (!OTICA.planilhaUrl) return console.warn("planilhaUrl vazio: nada foi salvo na planilha.");
+    let ok = false;
+    try { ok = navigator.sendBeacon(OTICA.planilhaUrl, dados); } catch (e) {}
+    if (!ok) { try { fetch(OTICA.planilhaUrl, { method: "POST", mode: "no-cors", keepalive: true, body: dados }); } catch (e) {} }
+  };
+
+  /* ===== Botões de WhatsApp direto: código de rastreio + registro do clique ===== */
+  const wa = msg => "https://wa.me/" + OTICA.whatsapp + "?text=" + encodeURIComponent(msg === "agendar" ? OTICA.mensagemAgendar : msg);
+  const gerarCodigo = () => { const c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+  $$(".js-whats").forEach(a => {
+    a.href = wa(a.dataset.msg || "agendar"); a.target = "_blank"; a.rel = "noopener";
+    a.addEventListener("click", () => {
+      const codigo = gerarCodigo();
+      const base = (a.dataset.msg || "agendar") === "agendar" ? OTICA.mensagemAgendar : a.dataset.msg;
+      a.href = wa(base + " (cód. " + codigo + ")");
+      const local = a.closest("section, footer, header");
+      const botao = (a.getAttribute("aria-label") || a.textContent || "WhatsApp").replace(/\s+/g, " ").trim() + (local && (local.id || local.tagName) ? " · " + (local.id || local.tagName.toLowerCase()) : "");
+      enviarPlanilha(new URLSearchParams({ tipo: "clique", codigo, botao: botao.slice(0, 80), origem, campanha, pagina: location.href.split("#")[0] }));
+      if (typeof fbq === "function") fbq("track", "Contact");
+      (window.dataLayer = window.dataLayer || []).push({ event: "clique_whatsapp", codigo, origem });
+    });
+  });
+  $$(".js-insta").forEach(a => a.href = "https://instagram.com/" + OTICA.instagram.replace("@",""));
+  $$(".js-ltv").forEach(a => a.href = OTICA.linkLTV);
+  const busca = encodeURIComponent(OTICA.mapaBusca || OTICA.endereco);
+  document.getElementById("mapa").src = "https://maps.google.com/maps?q=" + busca + "&z=16&output=embed";
+  $$(".js-rota").forEach(a => a.href = "https://www.google.com/maps/dir/?api=1&destination=" + busca);
+
+  document.getElementById("lista-marcas").innerHTML = OTICA.marcas.map(m => "<li>" + esc(m) + "</li>").join("");
+  document.getElementById("lista-horarios").innerHTML = OTICA.horarios.map(h => "<li><span>" + esc(h[0]) + "</span><span>" + esc(h[1]) + "</span></li>").join("");
+  document.getElementById("lista-depoimentos").innerHTML = OTICA.depoimentos.map(d =>
+    '<div class="card dep revela"><div class="estrelas">★★★★★</div><blockquote>“' + esc(d.texto) + '”</blockquote><div class="autor"><div class="avatar">' + esc(d.nome.charAt(0)) + '</div><div><b>' + esc(d.nome) + '</b><small>' + esc(d.info) + '</small></div></div></div>'
+  ).join("");
+  document.getElementById("ano").textContent = new Date().getFullYear();
+
+  const hamb = document.getElementById("hamb"), menu = document.getElementById("menu");
+  hamb.addEventListener("click", () => { const a = menu.classList.toggle("aberto"); hamb.setAttribute("aria-expanded", a); });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => menu.classList.remove("aberto")));
+
+  /* ===== Formulário: salva na planilha e abre o WhatsApp ===== */
+  const form = document.getElementById("form-lead");
+  if (form) {
+
+    const selI = document.getElementById("f-interesse");
+    selI.innerHTML = '<option value="">Escolha uma opção</option>' + OTICA.interesses.map(i => "<option>" + esc(i) + "</option>").join("");
+    const selL = document.getElementById("f-loja");
+    if ((OTICA.lojas || []).length > 1) selL.innerHTML = '<option value="">Escolha a loja</option>' + OTICA.lojas.map(l => "<option>" + esc(l) + "</option>").join("");
+    else { document.getElementById("campo-loja").remove(); }
+
+    const tel = document.getElementById("f-whats");
+    tel.addEventListener("input", () => {
+      const d = tel.value.replace(/\D/g, "").slice(0, 11);
+      tel.value = d.length > 6 ? "(" + d.slice(0,2) + ") " + d.slice(2, d.length - 4) + "-" + d.slice(-4) : d.length > 2 ? "(" + d.slice(0,2) + ") " + d.slice(2) : d;
+    });
+
+    const erro = document.getElementById("form-erro");
+    form.addEventListener("input", () => { erro.textContent = ""; });
+    form.addEventListener("submit", ev => {
+      ev.preventDefault(); erro.textContent = "";
+      const nome = form.nome.value.trim(), digitos = tel.value.replace(/\D/g, ""), interesse = selI.value;
+      const loja = form.loja ? form.loja.value : ((OTICA.lojas || [])[0] || "");
+      if (nome.length < 2) return erro.textContent = "Digite o seu nome.";
+      if (digitos.length < 10) return erro.textContent = "Digite o WhatsApp com DDD.";
+      if (!interesse) return erro.textContent = "Escolha o que você procura.";
+      if (form.loja && !loja) return erro.textContent = "Escolha a loja.";
+      if (!document.getElementById("f-lgpd").checked) return erro.textContent = "Marque a caixa de concordância para continuar.";
+
+      const dados = new URLSearchParams({ nome, whatsapp: tel.value, interesse, loja, origem, campanha, lgpd: "Sim", site: form.site.value, pagina: location.href.split("#")[0] });
+      enviarPlanilha(dados);
+      if (typeof fbq === "function") fbq("track", "Lead");
+      (window.dataLayer = window.dataLayer || []).push({ event: "lead_formulario", interesse, origem });
+
+      const primeiro = nome.split(/\s+/)[0];
+      const msg = OTICA.mensagemFormulario.replace("{nome}", primeiro).replace("{interesse}", interesse.toLowerCase()).replace("{loja}", loja ? ", na " + loja : "");
+      const link = "https://wa.me/" + OTICA.whatsapp + "?text=" + encodeURIComponent(msg);
+      document.getElementById("form-ok-link").href = link;
+      form.hidden = true; document.getElementById("form-ok").hidden = false;
+      const w = window.open(link, "_blank");
+      if (w) { try { w.opener = null; } catch (e) {} } else location.href = link;
+    });
+  }
+
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), {threshold:.12}) : null;
+  $$(".revela").forEach(el => io ? io.observe(el) : el.classList.add("on"));
+})();
+</script>
+</body>
+</html>
