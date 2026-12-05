@@ -650,17 +650,25 @@ const OTICA = {
   /* ===== Botões de WhatsApp direto: código de rastreio + registro do clique ===== */
   const wa = msg => "https://wa.me/" + OTICA.whatsapp + "?text=" + encodeURIComponent(msg === "agendar" ? OTICA.mensagemAgendar : msg);
   const gerarCodigo = () => { const c = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"; let s = ""; for (let i = 0; i < 4; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+  const celular = window.matchMedia && matchMedia("(hover: none) and (pointer: coarse)").matches;
   $$(".js-whats").forEach(a => {
     a.href = wa(a.dataset.msg || "agendar"); a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", () => {
+    a.addEventListener("click", ev => {
       const codigo = gerarCodigo();
       const base = (a.dataset.msg || "agendar") === "agendar" ? OTICA.mensagemAgendar : a.dataset.msg;
       a.href = wa(base + " (cód. " + codigo + ")");
       const local = a.closest("section, footer, header");
       const botao = (a.getAttribute("aria-label") || a.textContent || "WhatsApp").replace(/\s+/g, " ").trim() + (local && (local.id || local.tagName) ? " · " + (local.id || local.tagName.toLowerCase()) : "");
       enviarPlanilha(new URLSearchParams({ tipo: "clique", codigo, botao: botao.slice(0, 80), origem, campanha, pagina: location.href.split("#")[0] }));
-      if (typeof fbq === "function") fbq("track", "Contact");
+      if (typeof fbq === "function") fbq("track", "Contact", { content_name: botao.slice(0, 80) });
       (window.dataLayer = window.dataLayer || []).push({ event: "clique_whatsapp", codigo, origem });
+      // No celular o link do WhatsApp abre o app na hora e o navegador vai para segundo plano,
+      // cortando o envio do evento Contact. Lá seguramos a abertura por meio segundo para o pixel sair.
+      if (celular && !ev.ctrlKey && !ev.metaKey && !ev.shiftKey) {
+        ev.preventDefault();
+        const destino = a.href;
+        setTimeout(() => { location.href = destino; }, 500);
+      }
     });
   });
   $$(".js-insta").forEach(a => a.href = "https://instagram.com/" + OTICA.instagram.replace("@",""));
